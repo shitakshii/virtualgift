@@ -88,28 +88,28 @@ const CONFIG = {
   // ---------- Friendship quotes ----------
   quotes: [
     {
-      text: "Friendship is born at that moment when one person says to another, 'What! You too? I thought I was the only one.'",
-      author: "C.S. Lewis",
+      text: "Jb tak Suraj Chand Rahega , Tumko Pareshan Krna Mera Kaam Rahegaa...",
+      author: "Shakshi ji",
     },
     {
-      text: "A real friend is one who walks in when the rest of the world walks out.",
-      author: "Walter Winchell",
+      text: "Mera Dost Kuch Kare Ya Na Kare Bakwas Bahut Mast Krta Hai...",
+      author: "Shakshi ji",
     },
     {
-      text: "Friendship isn't about who you've known the longest. It's about who walked in and never left your side.",
-      author: "Unknown",
+      text: "Asman mai udta h Plane , Mere friend ke pass ni h Brainn...",
+      author: "Shakshi ji",
     },
     {
       text: "A friend is someone who knows all about you and still loves you.",
-      author: "Elbert Hubbard",
+      author: "Shakshi ji",
     },
     {
-      text: "There is nothing on this earth more to be prized than true friendship.",
-      author: "Thomas Aquinas",
+      text: "Tu Jo Rutha To Mukka Padega, Tu Jo Badla To Laat Padegi, Tu chup Hai to Ajeeb Lagta Hai, Tere Bina Mera kon Rahega... Tu Hi Gadha ,Tu Hi Dhakkan ,Tere Bina Bekaar Hoon Mein, TERA YAAR HOON MEIN <3.",
+      author: "Shakshi ji",
     },
     {
-      text: "Some people arrive and make such a beautiful impact on your life, you can barely remember what life was like without them.",
-      author: "Anna Taylor",
+      text: "If you fall, I will pick you up... right after I finish laughing.",
+      author: "Shakshi ji",
     },
   ],
 
