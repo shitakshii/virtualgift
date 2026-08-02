@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friendship Day Surprise</title>
+  <meta name="description" content="A premium, personalizable Friendship Day surprise website builder." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Great+Vibes&family=Dancing+Script:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    referrerpolicy="no-referrer"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ==================== BACKGROUND CANVASES ==================== -->
+  <canvas id="starsCanvas" aria-hidden="true"></canvas>
+  <canvas id="particlesCanvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <canvas id="trailCanvas" aria-hidden="true"></canvas>
+  <div id="mouseGlow" aria-hidden="true"></div>
+  <div id="butterflies" aria-hidden="true"></div>
+
+  <!-- ==================== SCROLL PROGRESS ==================== -->
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ==================== LOADING SCREEN ==================== -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-logo"><i class="fa-solid fa-heart"></i></div>
+      <h2 class="loader-title">Friendship Day</h2>
+      <div class="loader-bar">
+        <div class="loader-bar-fill" id="loaderBarFill"></div>
+      </div>
+      <p class="loader-text" id="loaderText">Preparing your surprise...</p>
+    </div>
+  </div>
+
+  <!-- ==================== MUSIC PLAYER ==================== -->
+  <div id="musicPlayer" class="music-player">
+    <button id="musicToggle" class="music-toggle" aria-label="Toggle music">
+      <i class="fa-solid fa-music" id="musicIcon"></i>
+    </button>
+    <div class="music-panel" id="musicPanel">
+      <div class="music-eq" id="musicEq">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="music-volume">
+        <i class="fa-solid fa-volume-high"></i>
+        <input type="range" id="volumeSlider" min="0" max="100" value="60" aria-label="Volume" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS GEAR ==================== -->
+  <button id="settingsBtn" class="settings-btn" aria-label="Open settings">
+    <i class="fa-solid fa-gear"></i>
+  </button>
+
+  <!-- ==================== GIFT SECTION ==================== -->
+  <section id="giftSection" class="gift-section">
+    <p class="gift-eyebrow reveal" id="giftEyebrow">A surprise arrived for you…</p>
+    <div class="gift-scene" id="giftScene">
+      <div class="gift-glow" id="giftGlow"></div>
+      <div class="gift" id="giftBox" role="button" tabindex="0" aria-label="Open gift box">
+        <div class="gift-lid">
+          <div class="gift-lid-ribbon"></div>
+          <div class="gift-bow"><i class="fa-solid fa-crown"></i></div>
+        </div>
+        <div class="gift-base">
+          <div class="gift-base-ribbon"></div>
+        </div>
+      </div>
+      <div class="surprise-burst" id="surpriseBurst" aria-hidden="true"></div>
+    </div>
+    <p class="gift-hint" id="giftHint">Tap the gift to unwrap your surprise 🎁</p>
+  </section>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="mainContent" class="main-content hidden">
+    <!-- ======= HERO ======= -->
+    <section id="hero" class="hero">
+      <div class="hero-badge reveal"><i class="fa-solid fa-wand-magic-sparkles"></i> Happy Friendship Day</div>
+      <h1 class="hero-title reveal" id="heroTitle"></h1>
+      <h2 class="hero-name gradient-text reveal" id="friendNameDisplay"></h2>
+      <div class="typewriter-wrap reveal">
+        <span id="typewriter" class="typewriter"></span><span class="cursor">|</span>
+      </div>
+    </section>
+
+    <!-- ======= OUR JOURNEY ======= -->
+    <section id="journey" class="section journey-section">
+      <div class="section-head reveal">
+        <h2 class="section-title">Our <span class="gradient-text">Journey</span></h2>
+        <p class="section-sub">Milestones of an unbreakable bond</p>
+      </div>
+      <div class="timeline tilt-wrap" id="timeline"></div>
+    </section>
+
+    <!-- ======= MEMORY GALLERY ======= -->
+    <section id="gallery" class="section gallery-section">
+      <div class="section-head reveal">
+        <h2 class="section-title">Memory <span class="gradient-text">Gallery</span></h2>
+        <p class="section-sub">Twelve little moments we've collected together</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- ======= FRIENDSHIP LETTER ======= -->
+    <section id="letter" class="section letter-section">
+      <div class="section-head reveal">
+        <h2 class="section-title">A Letter For <span class="gradient-text" id="letterRecipient">You</span></h2>
+      </div>
+      <div class="letter-paper reveal">
+        <div class="letter-wax"><i class="fa-solid fa-heart"></i></div>
+        <p class="letter-text" id="letterText"></p>
+        <p class="letter-signature" id="letterSignature"></p>
+      </div>
+    </section>
+
+    <!-- ======= QUOTES CAROUSEL ======= -->
+    <section id="quotes" class="section quotes-section">
+      <div class="section-head reveal">
+        <h2 class="section-title">Words for <span class="gradient-text">Us</span></h2>
+      </div>
+      <div class="quote-card reveal">
+        <span class="quote-mark">“</span>
+        <p class="quote-text" id="quoteText"></p>
+        <p class="quote-author" id="quoteAuthor"></p>
+        <div class="quote-dots" id="quoteDots"></div>
+        <button class="quote-nav quote-prev" id="quotePrev" aria-label="Previous quote">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="quote-nav quote-next" id="quoteNext" aria-label="Next quote">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======= SURPRISE ======= -->
+    <section id="surprise" class="section surprise-section">
+      <div class="surprise-card reveal">
+        <h2 class="surprise-title">One Last Surprise</h2>
+        <p class="surprise-sub">Ready to celebrate us?</p>
+        <button id="surpriseBtn" class="gradient-btn">
+          <i class="fa-solid fa-champagne-glasses"></i> Tap for a Surprise
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="footer" class="footer">
+    <p class="footer-main">Made with <i class="fa-solid fa-heart"></i> by <span id="footerSender">You</span></p>
+    <p class="footer-small">Happy Friendship Day • Always &amp; Forever</p>
+  </footer>
+
+  <!-- ==================== ERROR SCREEN ==================== -->
+  <div id="errorScreen" class="error-screen" hidden>
+    <div class="error-card">
+      <span class="error-icon"><i class="fa-solid fa-cloud-bolt"></i></span>
+      <h2 id="errorTitle">Something went wrong</h2>
+      <p id="errorMessage">We couldn't load this surprise. Please try again.</p>
+      <div class="share-actions">
+        <button class="gradient-btn" id="errorRetryBtn"><i class="fa-solid fa-rotate-right"></i> Try Again</button>
+        <button class="ghost-btn" id="errorHomeBtn"><i class="fa-solid fa-heart"></i> Load Default</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX ==================== -->
+  <div id="lightbox" class="lightbox">
+    <button class="lightbox-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <img src="" alt="" />
+    <p class="lightbox-caption"></p>
+  </div>
+
+  <!-- ==================== SURPRISE MODAL ==================== -->
+  <div id="surpriseModal" class="surprise-modal">
+    <div class="modal-card">
+      <span class="modal-heart"><i class="fa-solid fa-heart"></i></span>
+      <h2 id="modalTitle">Happy Friendship Day!</h2>
+      <p id="modalMessage"></p>
+      <button class="gradient-btn" id="modalClose">Close</button>
+    </div>
+  </div>
+
+  <!-- ==================== SHARE LINK MODAL ==================== -->
+  <div id="shareModal" class="surprise-modal share-modal">
+    <div class="modal-card">
+      <span class="modal-heart"><i class="fa-solid fa-share-nodes"></i></span>
+
+      <!-- State: preparing -->
+      <div id="sharePreparing" class="share-state">
+        <h2>Generating Share Link</h2>
+        <p>Uploading your photos &amp; music, then saving your project online…</p>
+        <div class="share-progress">
+          <div class="share-progress-fill" id="shareProgressFill"></div>
+        </div>
+        <p class="share-progress-text" id="shareProgressText">Preparing…</p>
+      </div>
+
+      <!-- State: success -->
+      <div id="shareSuccess" class="share-state" hidden>
+        <h2>Your Surprise is Live! 🎉</h2>
+        <p>Send this link to your friend — they'll see your personalized message on any device.</p>
+        <input type="text" id="shareLinkInput" readonly onclick="this.select()" aria-label="Share link" />
+        <div class="share-actions">
+          <button class="gradient-btn" id="copyShareBtn"><i class="fa-solid fa-copy"></i> Copy Link</button>
+          <button class="ghost-btn" id="shareCloseBtn"><i class="fa-solid fa-xmark"></i> Close</button>
+        </div>
+        <p class="share-note" id="shareDeleteWrap">
+          Project saved online.
+          <button id="newShareBtn" class="ghost-link"><i class="fa-solid fa-plus"></i> New Link</button>
+          ·
+          <button id="deleteProjectBtn" class="danger-link"><i class="fa-solid fa-trash"></i> Delete My Project</button>
+        </p>
+      </div>
+
+      <!-- State: error -->
+      <div id="shareError" class="share-state" hidden>
+        <h2>Couldn't Create Link</h2>
+        <p id="shareErrorText">Something went wrong while saving your project. Please try again.</p>
+        <div class="share-actions">
+          <button class="gradient-btn" id="shareRetryBtn"><i class="fa-solid fa-rotate-right"></i> Try Again</button>
+          <button class="ghost-btn" id="shareErrorCloseBtn"><i class="fa-solid fa-xmark"></i> Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS PANEL ==================== -->
+  <aside id="settingsPanel" class="settings-panel">
+    <div class="settings-header">
+      <h3><i class="fa-solid fa-sliders"></i> Customize</h3>
+      <button id="settingsClose" class="icon-btn" aria-label="Close settings"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="settings-body">
+      <section class="setting-group">
+        <h4>Names &amp; Messages</h4>
+        <label>Friend's Name</label>
+        <input type="text" id="setFriendName" />
+        <label>Sender Name</label>
+        <input type="text" id="setSenderName" />
+        <label>Welcome Title</label>
+        <input type="text" id="setWelcomeTitle" />
+        <label>Main Message</label>
+        <textarea id="setMainMessage" rows="2"></textarea>
+        <label>Friendship Letter</label>
+        <textarea id="setLetter" rows="6"></textarea>
+        <label>Closing Message</label>
+        <textarea id="setClosing" rows="2"></textarea>
+      </section>
+
+      <section class="setting-group">
+        <h4>Timeline Entries</h4>
+        <div id="timelineEditor"></div>
+        <button id="addTimelineBtn" class="ghost-btn full"><i class="fa-solid fa-plus"></i> Add Entry</button>
+      </section>
+
+      <section class="setting-group">
+        <h4>Memory Gallery</h4>
+        <label class="upload-label">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Upload Photos
+          <input type="file" id="photoUpload" accept="image/*" multiple hidden />
+        </label>
+        <div id="photoEditorList" class="photo-editor-list"></div>
+      </section>
+
+      <section class="setting-group">
+        <h4>Music</h4>
+        <label class="upload-label">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Upload Song
+          <input type="file" id="musicUpload" accept="audio/*" hidden />
+        </label>
+        <p class="music-file-name" id="musicFileName">assets/music/song.mp3</p>
+      </section>
+
+      <section class="setting-group">
+        <h4>Theme</h4>
+        <div class="color-row">
+          <label>Primary <input type="color" id="setPrimary" /></label>
+          <label>Secondary <input type="color" id="setSecondary" /></label>
+          <label>Accent <input type="color" id="setAccent" /></label>
+        </div>
+        <label>Heading Font</label>
+        <select id="setHeadingFont">
+          <option value="Poppins">Poppins</option>
+          <option value="Great Vibes">Great Vibes</option>
+          <option value="Dancing Script">Dancing Script</option>
+        </select>
+        <label>Body Font</label>
+        <select id="setBodyFont">
+          <option value="Poppins">Poppins</option>
+          <option value="Dancing Script">Dancing Script</option>
+        </select>
+      </section>
+
+      <section class="setting-group">
+        <h4>Options</h4>
+        <label class="check-row"><input type="checkbox" id="setAnimations" /> Animations</label>
+        <label class="check-row"><input type="checkbox" id="setShowMusic" /> Show Music Player</label>
+        <label class="check-row"><input type="checkbox" id="setShowQuotes" /> Show Quotes Section</label>
+        <label>Background Effect
+          <select id="setParticle">
+            <option value="hearts">Floating Hearts</option>
+            <option value="snow">Snowfall</option>
+          </select>
+        </label>
+      </section>
+    </div>
+
+    <div class="settings-footer">
+      <button id="shareSettingsBtn" class="ghost-btn"><i class="fa-solid fa-link"></i> Generate Share Link</button>
+      <button id="resetSettingsBtn" class="ghost-btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+      <button id="exportBtn" class="ghost-btn"><i class="fa-solid fa-download"></i> Export</button>
+      <button id="importBtn" class="ghost-btn"><i class="fa-solid fa-upload"></i> Import</button>
+      <input type="file" id="importFile" accept="application/json" hidden />
+      <button id="downloadSiteBtn" class="ghost-btn"><i class="fa-solid fa-file-code"></i> Download Site</button>
+      <button id="saveSettingsBtn" class="gradient-btn full">Save Changes</button>
+    </div>
+  </aside>
+
+  <div id="settingsOverlay" class="settings-overlay"></div>
+
+  <!-- Firebase SDK (compat, v10) — Firestore only. Storage is NOT used. -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- Cloudinary config + upload helpers (paste cloud name + preset in cloudinary.js) -->
+  <script src="cloudinary.js"></script>
+
+  <!-- Firebase config + helpers (paste your credentials in firebase.js) -->
+  <script src="firebase.js"></script>
+
+  <!-- personalize.js (optional) carries your baked-in settings so the deployed
+       site shows YOUR content to every visitor — no long links, no localStorage.
+       Remove this line if you don't use the "Download Site" feature. -->
+  <script src="personalize.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
